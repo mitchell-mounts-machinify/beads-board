@@ -7,7 +7,7 @@
   "license": "MIT",
   "main": "main.js",
   "scripts": {
-    "build-ui": "rm -f beads-ui-*.tgz && cd beads-ui && npm ci && npm pack --pack-destination .. && cd .. && npm install --no-save ./beads-ui-*.tgz",
+    "build-ui": "rm -f beads-ui.tgz && cd beads-ui && npm ci && npm pack --pack-destination .. && cd .. && mv beads-ui-*.tgz beads-ui.tgz && npm install ./beads-ui.tgz",
     "start": "npm run build-ui && electron .",
     "package": "npm run build-ui && electron-packager . 'Beads Board' --platform=darwin --out=dist --overwrite --app-bundle-id=dev.beads-board --ignore='^/dist' --ignore='^/beads-ui($|/)' --ignore='\\.tgz$'",
     "install-app": "npm run package && rm -rf ~/Applications/'Beads Board.app' && mkdir -p ~/Applications && cp -R dist/Beads\\ Board-darwin-*/'Beads Board.app' ~/Applications/"
@@ -15,5 +15,8 @@
   "devDependencies": {
     "@electron/packager": "^20.3.1",
     "electron": "^45.6.1"
+  },
+  "dependencies": {
+    "beads-ui": "file:beads-ui.tgz"
   }
 }

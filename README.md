@@ -25,9 +25,12 @@ browser tab, and adds:
 ```sh
 git clone <this repo> beads-board
 cd beads-board
-npm install
 npm run install-app      # builds and copies "Beads Board.app" to ~/Applications
 ```
+
+Run `npm run install-app` (or `npm start`) rather than a bare `npm install`
+first: the build packs `beads-ui/` into `beads-ui.tgz`, which the app depends
+on, so that file has to exist before dependencies are installed.
 
 The app isn't code-signed. The first time, open it with **right-click > Open**
 in Finder and confirm. After that it opens normally.
