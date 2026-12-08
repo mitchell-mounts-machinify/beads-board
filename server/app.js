@@ -4,6 +4,7 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   getAvailableWorkspaces,
   registerWorkspace
@@ -101,6 +102,13 @@ export function createApp(config) {
       }
     });
   }
+
+  // Mermaid for the Graph view, served locally and loaded on first use.
+  // `mermaid.esm.min.mjs` imports sibling `chunks/`, so expose all of dist/.
+  app.use(
+    '/vendor/mermaid',
+    express.static(path.dirname(fileURLToPath(import.meta.resolve('mermaid'))))
+  );
 
   // Static assets from /app
   app.use(express.static(config.app_dir));

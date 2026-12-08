@@ -72,6 +72,14 @@ export function mapSubscriptionToBdArgs(spec) {
       }
       return ['show', id, '--json', '--include-dependents'];
     }
+    case 'epic-children': {
+      const p = spec.params || {};
+      const id = String(p.id || '').trim();
+      if (id.length === 0) {
+        throw badRequest('Missing param: params.id');
+      }
+      return ['children', id, '--json'];
+    }
     default: {
       throw badRequest(`Unknown subscription type: ${t}`);
     }
@@ -226,6 +234,9 @@ export async function fetchListForSubscription(spec, options = {}) {
     }
 
     const items = normalizeIssueList(raw);
+    if (String(spec.type) === 'epic-children') {
+      foldDependencyFingerprint(items);
+    }
     return { ok: true, items };
   } catch (err) {
     log('bd invocation failed for %o (args=%o): %o', spec, args, err);
@@ -237,6 +248,33 @@ export async function fetchListForSubscription(spec, options = {}) {
           (err && /** @type {any} */ (err).message) || 'bd invocation failed'
       }
     };
+  }
+}
+
+/**
+ * `bd dep add/remove` does not bump an issue's `updated_at`, and the registry
+ * diffs on `updated_at` alone, so edge changes would never be pushed. Fold a
+ * small hash (0-999 ms) of each item's non-parent dependencies into
+ * `updated_at` so that any edge change produces an upsert.
+ *
+ * @param {Array<{ updated_at: number } & Record<string, unknown>>} items
+ */
+export function foldDependencyFingerprint(items) {
+  for (const it of items) {
+    const deps = Array.isArray(it.dependencies) ? it.dependencies : [];
+    const key = deps
+      .filter((d) => d && d.type !== 'parent-child')
+      .map((d) => `${d.type}:${d.depends_on_id}`)
+      .sort()
+      .join(',');
+    if (key.length === 0) {
+      continue;
+    }
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+      hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+    }
+    it.updated_at = it.updated_at + 1 + (hash % 999);
   }
 }
 

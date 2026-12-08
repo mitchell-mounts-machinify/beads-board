@@ -2264,3 +2264,103 @@ html[data-theme='dark'] {
 .dependent-count:hover {
   color: var(--fg);
 }
+
+/* Graph view (one epic as a Mermaid dependency graph) */
+.route.graph {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.graph-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.graph-picker select {
+  max-width: 480px;
+}
+.graph-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.graph-legend {
+  margin-left: auto;
+  font-size: 12px;
+}
+.graph-legend .lg-item {
+  white-space: nowrap;
+  margin-left: 10px;
+}
+/* Swatches use the same Primer colorblind palette as the graph (graph.js). */
+.graph-legend .lg {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border: 1px solid #818b98;
+  border-radius: 2px;
+  background: #f6f8fa;
+  vertical-align: -2px;
+}
+.graph-legend .lg-in_progress {
+  background: #0969da;
+  border: 2px solid #0550ae;
+}
+.graph-legend .lg-blocked {
+  background: #fff1e5;
+  border: 2px solid #bc4c00;
+}
+.graph-legend .lg-closed {
+  background: #25292e;
+  border-color: #25292e;
+}
+.graph-legend .lg-deferred {
+  background: #ecd8ff;
+  border: 1px dashed #8250df;
+}
+.graph-legend .lg-external {
+  background: none;
+  border: 1px dotted #59636e;
+}
+html[data-theme='dark'] .graph-legend .lg {
+  background: #e6e1d6;
+  border-color: #9198a1;
+}
+html[data-theme='dark'] .graph-legend .lg-in_progress {
+  background: #1f6feb;
+  border-color: #4493f8;
+}
+html[data-theme='dark'] .graph-legend .lg-blocked {
+  background: #41281b;
+  border-color: #bd561d;
+}
+html[data-theme='dark'] .graph-legend .lg-closed {
+  background: #010409;
+  border-color: #3d444d;
+}
+html[data-theme='dark'] .graph-legend .lg-deferred {
+  background: #d2a8ff;
+  border-color: #8957e5;
+}
+html[data-theme='dark'] .graph-legend .lg-external {
+  background: none;
+  border-color: #9198a1;
+}
+.graph-canvas {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+.graph-canvas g.node {
+  cursor: pointer;
+}

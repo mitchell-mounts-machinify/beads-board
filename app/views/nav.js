@@ -6,7 +6,7 @@ import { debug } from '../utils/logging.js';
  *
  * @param {HTMLElement} mount_element
  * @param {{ getState: () => any, subscribe: (fn: (s: any) => void) => () => void }} store
- * @param {{ gotoView: (v: 'issues'|'epics'|'board') => void }} router
+ * @param {{ gotoView: (v: 'issues'|'epics'|'board'|'graph') => void }} router
  */
 export function createTopNav(mount_element, store, router) {
   const log = debug('views:nav');
@@ -14,7 +14,7 @@ export function createTopNav(mount_element, store, router) {
   let unsubscribe = null;
 
   /**
-   * @param {'issues'|'epics'|'board'} view
+   * @param {'issues'|'epics'|'board'|'graph'} view
    * @returns {(ev: MouseEvent) => void}
    */
   function onClick(view) {
@@ -47,6 +47,12 @@ export function createTopNav(mount_element, store, router) {
           class="tab ${active === 'board' ? 'active' : ''}"
           @click=${onClick('board')}
           >Board</a
+        >
+        <a
+          href="#/graph"
+          class="tab ${active === 'graph' ? 'active' : ''}"
+          @click=${onClick('graph')}
+          >Graph</a
         >
       </nav>
     `;

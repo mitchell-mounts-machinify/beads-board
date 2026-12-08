@@ -17,7 +17,8 @@ const SUBSCRIPTION_TYPES = new Set([
   'ready-issues',
   'in-progress-issues',
   'closed-issues',
-  'issue-detail'
+  'issue-detail',
+  'epic-children'
 ]);
 
 /**
@@ -73,7 +74,7 @@ export function validateSubscribeListPayload(payload) {
   }
 
   // Per-type param schemas
-  if (type === 'issue-detail') {
+  if (type === 'issue-detail' || type === 'epic-children') {
     const id = String(params?.id ?? '').trim();
     if (id.length === 0) {
       return {
